@@ -1,2 +1,3 @@
 onlyBuiltDependencies:
+  - ffmpeg-for-homebridge
   - unrs-resolver

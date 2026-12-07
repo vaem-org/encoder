@@ -1,8 +1,8 @@
-FROM vaem/node-ffmpeg:20.11.1-alpine AS base
+FROM node:26.14.0-alpine AS base
 
 WORKDIR /app
 
-RUN corepack enable
+RUN npm i -g corepack && corepack enable
 
 ADD ./package.json ./pnpm-lock.yaml ./pnpm-workspace.yaml /app/
 

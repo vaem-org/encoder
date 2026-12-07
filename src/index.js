@@ -19,6 +19,7 @@
 import { spawn } from 'node:child_process'
 import { createInterface } from 'node:readline'
 import { io } from 'socket.io-client'
+import pathToFFmpeg from 'ffmpeg-for-homebridge'
 
 const socket = io(process.env.ASSETMANAGER_URL)
 
@@ -48,7 +49,7 @@ socket.on('job', ({ job, ffmpegArguments }, callback) => {
     console.log(`Processing ${input}`)
     const errors = []
 
-    child = spawn('ffmpeg', [
+    child = spawn(pathToFFmpeg, [
       '-v', 'error',
       '-progress', 'pipe:1',
       ...ffmpegArguments,
