@@ -2,7 +2,3 @@ services:
   app:
     build: .
     platform: linux/amd64
-    environment:
-      - NODE_ENV=development
-    volumes:
-      - .:/app

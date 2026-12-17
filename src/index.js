@@ -63,7 +63,7 @@ socket.on('job', ({ job, ffmpegArguments }, callback) => {
 
     readline.on('line', (line) => {
       const [key, value] = line.split('=')
-      if (key === 'out_time_ms') {
+      if (key === 'out_time_ms' && value !== 'N/A') {
         socket.emit('progress', {
           job,
           out_time_ms: value,
